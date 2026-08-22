@@ -45,12 +45,16 @@ const tourRoute = require("./routes/tourRoute");
 app.use(express.json()); //app.use is for middleware , authentication and autherization purpose
 app.use('/api', tourRoute);
 
-app.listen(7000, () => {
-  console.log("Server is running on port 7000");
+app.get('/', (req, res) => {
+    res.send('Server is running');
 });
 
-app.listen(3000, () => {
-    console.log('server is running on port 3000');
+// app.listen(7000, () => {
+//   console.log("Server is running on port 7000");
+// });
+
+app.listen(7000, () => {
+    console.log('server is running on port 7000');
 });
 
 
