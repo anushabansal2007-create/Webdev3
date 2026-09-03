@@ -1,60 +1,94 @@
 const express = require('express');
+
 const app = express();
-const packages = require('./data/tour');
 
+// const tourRoutes = require('./routes/tourRoutes');
+// const userRoutes = require('./routes/userRoutes');
 
-// app.get('/', (req, res) => {
-//     res.send('Hello World!');
-// });
+// app.use(express.json());
 
-// app.get('/packages', (req, res) => {
-//     res.json(packages);
-// });
+// client -> Request -> Middleware1 -> Middleware2 -> Response
 
-// app.get('/packages/:id', (req, res) => {
-//     const packageId = parseInt(req.params.id);
-//     const selectedPackage = packages.find(item => item.id === packageId);
-//     res.json(selectedPackage);
-// });
+// const middleware1 = (req, res, next) => {
+//     console.log('Middleware 1 executed');
+//     next();
+// }
 
-// app.get("/packages", (req, res) => {
-//   const { des } = req.query;
+// const middleware2 = (req, res, next) => {
+//     console.log('Middleware 2 executed');
+//     next();
+// }
 
-//   if (des) {
-//     const filtered = packages.filter((pkg) =>
-//       pkg.name.includes(des) || pkg.description.includes(des)
-//     );
-//     return res.json(filtered);
-//   }
+const logger = (req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+}
 
-//   res.json(packages);
-// })
+// app.use(logger);
 
+const checkAge = (req, res, next) =>{
+    // const age = req.query.age;
+    // const age = 2
+    const age = 24const express = require('express');
 
-// 4 folders banate hai MVC me, model, view, controller aur routes.
-
-//_________________________________________________________________________________________________________________________
-
-//model - controller p - fir route p - fir index.js p - fir server start hoga aur client ko response milega.
-//this is bottom to top approach prefferable
-
-const express = require("express");
 const app = express();
-const tourRoute = require("./routes/tourRoute");
 
-app.use(express.json()); //app.use is for middleware , authentication and autherization purpose
-app.use('/api', tourRoute);
+// const tourRoutes = require('./routes/tourRoutes');
+// const userRoutes = require('./routes/userRoutes');
 
-app.get('/', (req, res) => {
-    res.send('Server is running');
+// app.use(express.json());
+
+// client -> Request -> Middleware1 -> Middleware2 -> Response
+
+// const middleware1 = (req, res, next) => {
+//     console.log('Middleware 1 executed');
+//     next();
+// }
+
+// const middleware2 = (req, res, next) => {
+//     console.log('Middleware 2 executed');
+//     next();
+// }
+
+const logger = (req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+}
+
+app.use(logger);
+
+app.get("/", (req, res) => {
+    res.send("Hello World!");
 });
 
-// app.listen(7000, () => {
-//   console.log("Server is running on port 7000");
-// });
+// // Tour APIs
+// app.use('/api', tourRoutes);
 
-app.listen(7000, () => {
-    console.log('server is running on port 7000');
+// // User Persona APIs
+// app.use('/api', userRoutes);
+
+app.listen(3000, () => {
+console.log('Server is running on port 3000');
+});
+    if(age <18){
+        return res.status(403).json({message: "you are not allowed"});
+    }
+    next();
+
+};
+app.use(checkAge);
+app.use(logger);
+
+app.get("/", (req, res) => {
+    res.send("Hello World!");
 });
 
+// // Tour APIs
+// app.use('/api', tourRoutes);
 
+// // User Persona APIs
+// app.use('/api', userRoutes);
+
+app.listen(3000, () => {
+console.log('Server is running on port 3000');
+});
