@@ -1,5 +1,6 @@
 const tourModel = require('../model/tourModel');
 
+// Get all tours
 const getAllTours = (req, res) => {
     const tours = tourModel.getAll();
     res.json(tours);
@@ -9,36 +10,43 @@ const getTourById = (req, res) => {
     const id = parseInt(req.params.id);
     const tour = tourModel.getById(id);
     if (!tour) {
-        return res.status(404).json({ message: 'Tour Not Found' });
+        return res.status(404).json({ message: 'Tour not found' });
     }
-    res.json(tour);
+    return res.json(tour);
 };
 
-const getToursByQuery = (req, res) => {
-    const { query } = req.query;
-    const tours = tourModel.getByQuery(query);
-    res.json(tours);
+const getTourByIdQuery = (req, res) => {
+    const query = req.query.name;
+    const tours = tourModel.getTourByIdQuery(query);
+    if (tours.length === 0) {
+        return res.status(404).json({ message: 'No tours found matching the query' });
+    }
+    return res.json(tours);
 };
 
-const save = (req, res) => {
-    const tour = req.body;
-    tourModel.save(tour);
-    res.status(201).json({ message: 'Tour created successfully' });
+const saveTours = (req, res) => {
+    const tours = req.body;
+    tourModel.save(tours);
+    res.status(201).json({ message: 'Tours saved successfully' });
 };
+
 const updateTour = (req, res) => {
-    const id = req.params.id;
-    const updatedData = req.body;
-    const updatedTour = tourModel.update(id, updatedData);
-    if (!updatedTour) {
-        return res.status(404).json({ message: 'Tour Not Found' });
+    const id = parseInt(req.params.id);
+    const updatedTour = req.body;
+    const tour = tourModel.updateTour(id, updatedTour);
+    if (!tour) {
+        return res.status(404).json({ message: 'Tour not found' });
     }
-    res.json(updatedTour);
+    return res.json(tour);
 };
 
-module.exports = {
-    getAllTours,
-    getTourById,
-    getToursByQuery,
-    save,
-    updateTour
-};  
+const deleteTourbyID = (req, res) => {
+    const id = parseInt(req.params.id);
+    const deletedTour = tourModel.deleteTour(id);
+    if(!deletedTour){
+        return res.status(404).json({ message: 'Tour not found' });
+    }
+    return res.json({ message: 'Tour deleted successfully', deletedTour });
+}
+
+module.exports = { getAllTours, getTourById, getTourByIdQuery, saveTours, updateTour, deleteTourbyID };

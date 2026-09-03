@@ -1,10 +1,11 @@
 const fs = require('fs');
 const path = require('path');
-const toursFilePath = path.join(__dirname, '../data/tour.json');
+
+const tourFilePath = path.join(__dirname, '../data/tour.json');
 
 const getAll = () => {
-    const tourData = fs.readFileSync(toursFilePath, 'utf-8');
-    return JSON.parse(tourData);
+    const toursData = fs.readFileSync(tourFilePath, 'utf-8');
+    return JSON.parse(toursData).tours;
 };
 
 const getById = (id) => {
@@ -12,32 +13,37 @@ const getById = (id) => {
     return tours.find(tour => tour.id === id);
 };
 
-const getByQuery = (query) => {
+const getTourByIdQuery = (query) => {
     const tours = getAll();
     return tours.filter(tour => tour.name.includes(query));
 };
-//////////////////////////////// 
-// put k liye update function banaya hai jo model me hoga aur controller me call hoga
-const update = (id, updatedData) => {
-    const tours = getAll();
-    const index = tours.findIndex(tour => tour.id === id);//find index is faster 
-    if (index === -1) return null;///id dhundhenge this is for put agr nhi mila to null return hoga
-    
 
-    tours[index] = { ...tours[index], ...updatedData, id };
-    fs.writeFileSync(toursFilePath, JSON.stringify(tours, null, 2));//id ko updayte karne ke liye writeFileSync ka use kiya hai
-    return tours[index];
+const save = (newTour)=>{
+    const tours = getAll();
+    tours.push(newTour);
+    fs.writeFileSync(tourFilePath, JSON.stringify({ tours }), 'utf-8');
 };
 
-const save = (tour) => {
+const updateTour = (id, updatedTour) => {
     const tours = getAll();
-    tours.push(tour);
-    fs.writeFileSync(toursFilePath, JSON.stringify(tours, null, 2));
-};
+    const index = tours.findIndex(tour => tour.id === id);
+    if (index !== -1) {
+        tours[index] = { ...tours[index], ...updatedTour };
+        fs.writeFileSync(tourFilePath, JSON.stringify({ tours }), 'utf-8');
+        return tours[index];
+    }
+    return null;
+}
 
-module.exports = {
-    getAll,
-    getById,
-    getByQuery,
-    save
-};//
+const deleteTour = (id)=>{
+    const tours = getAll();
+    const index = tours.findIndex(tour => tour.id === id);  
+    if(index !== -1){
+        const deletedTour = tours.splice(index, 1)[0];
+        fs.writeFileSync(tourFilePath, JSON.stringify({ tours }), 'utf-8');
+        return deletedTour;
+    }
+    return null;
+}
+
+module.exports = { getAll, getById, getTourByIdQuery, save, updateTour, deleteTour };
